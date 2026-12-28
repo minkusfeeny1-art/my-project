@@ -59,6 +59,7 @@
       favorites: [],
       seen: [],
       feed: [],
+      feedLive: false,
       lastCheck: null,
       category: "all",
       storeFilter: "all",
@@ -91,6 +92,7 @@
     if (!Array.isArray(merged.favorites)) merged.favorites = [];
     if (!Array.isArray(merged.seen)) merged.seen = [];
     if (!Array.isArray(merged.feed)) merged.feed = [];
+    merged.feedLive = merged.feedLive === true;
     if (!merged.account || typeof merged.account !== "object") merged.account = null;
     return merged;
   }
@@ -194,6 +196,11 @@
   }
 
   function allDeals() {
+    /* A live feed holds real products only, so the sample deals step aside. */
+    if (state.feedLive && state.feed.length) {
+      return state.feed.filter(isAvailable);
+    }
+
     var byId = {};
     (window.SEED_DEALS || []).forEach(function (d) {
       byId[d.id] = d;
@@ -569,6 +576,27 @@
     return candidates.length;
   }
 
+  /* Stores that only the live feed knows about become followable stores. */
+  function addFeedStores(stores) {
+    if (!Array.isArray(stores)) return;
+    var known = state.stores.map(function (s) {
+      return s.id;
+    });
+    stores.forEach(function (store) {
+      if (!store || !store.id || known.indexOf(store.id) !== -1) return;
+      state.stores.push({
+        id: store.id,
+        name: store.name || store.id,
+        url: store.url || "",
+        icon: store.icon || "🏷️",
+        color: store.color || "#4F46E5",
+        category: store.category || "mixed",
+        custom: false,
+        enabled: true
+      });
+    });
+  }
+
   function refreshFeed(manual) {
     el.refresh.classList.add("spinning");
     var request;
@@ -589,6 +617,8 @@
         var list = Array.isArray(json) ? json : json && json.deals;
         if (!Array.isArray(list)) throw new Error("Bad feed format");
         state.feed = list;
+        state.feedLive = !!(json && json.live);
+        addFeedStores(json && json.stores);
         state.lastCheck = new Date().toISOString();
         var newCount = announceNewDeals(list);
         saveState();

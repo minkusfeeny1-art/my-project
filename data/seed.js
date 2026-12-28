@@ -20,7 +20,8 @@ window.SEED_STORES = [
   { id: "jumia", name: "Jumia Fashion", url: "https://www.jumia.com.tn", icon: "🛍️", color: "#F68B1E", category: "mixed" },
   { id: "mytek", name: "MyTek", url: "https://www.mytek.tn", icon: "⌚", color: "#2563EB", category: "accessories" },
   { id: "dstock", name: "D'stock", url: "https://dstock.com.tn", icon: "🏷️", color: "#10B981", category: "mixed" },
-  { id: "barsha", name: "Barsha", url: "https://barsha.com.tn", icon: "🧥", color: "#DB2777", category: "mixed" }
+  { id: "barsha", name: "Barsha", url: "https://barsha.com.tn", icon: "🧥", color: "#DB2777", category: "mixed" },
+  { id: "tunisianet", name: "Tunisianet", url: "https://www.tunisianet.com.tn", icon: "🛍️", color: "#1D4ED8", category: "accessories" }
 ];
 
 window.SEED_DEALS = [

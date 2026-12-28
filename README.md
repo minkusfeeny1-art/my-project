@@ -77,17 +77,30 @@ Format:
 `url` must be the product page. `image` is any https photo. `stock: false` hides
  the deal. A deal whose `end` date has passed is hidden too.
 
-## Real deals (not built yet)
+## Real deals
 
-Real prices and photos need a reader for each store website. This machine cannot
-do it alone:
+`scripts/scrape.mjs` reads public store pages and writes `data/deals.json`:
 
-- MyTek and Barsha answer with a Cloudflare check, Jumia blocks the request, and
-  the Peak Shopify JSON starts to rate-limit after a few calls.
-- A static page cannot read another website (browser CORS rules).
+```bash
+node scripts/scrape.mjs
+```
 
-So real deals need a small server (or a GitHub Actions job) that runs a reader
-per store and writes `data/deals.json`. That step needs your decision first.
+It reads today:
+
+- **Exist** — promotions pages (PrestaShop). Real photo, real price, real product link.
+- **Tunisianet** — promotions pages (PrestaShop).
+- **Hummel** — promotions page, when a product is reduced.
+- **Peak** — Shopify `products.json`. Works from GitHub, not from every network.
+
+Each deal keeps the store photo (`image`), the product page (`url`), the old price,
+the new price and the stock state. Only products that are reduced and in stock
+are written.
+
+`.github/workflows/scrape.yml` runs the script every 6 hours on GitHub and commits
+the new feed, so the app shows fresh prices without a server of your own.
+
+Stores that answer with a Cloudflare check or block the reader (MyTek, Barsha,
+Jumia, Zen, DeFacto, LC Waikiki) are not read yet.
 
 ## User account
 
