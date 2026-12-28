@@ -681,20 +681,23 @@
         .join("");
   }
 
-  function dealCard(deal, store) {
+  function dealCard(deal, store, index) {
     var pct = discountPct(deal);
     var color = store && store.color ? store.color : "#4F46E5";
     var icon = deal.emoji || (store && store.icon) || "🏷️";
     var saved = state.favorites.indexOf(deal.id) !== -1;
     var badge = pct > 0 ? '<span class="discount-badge">-' + pct + "%</span>" : "";
+    /* The first cards load at once, the rest when they come near the screen. */
+    var eager = !index || index < 6;
     var art = deal.image
       ? '<div class="deal-art has-img">' +
         badge +
-        '<img class="deal-img" src="' +
+        '<img class="deal-img" ' +
+        (eager ? 'src="' : 'data-src="') +
         esc(deal.image) +
         '" alt="' +
         esc(deal.title) +
-        '" loading="lazy" decoding="async" />' +
+        '" decoding="async" />' +
         "</div>"
       : '<div class="deal-art" style="background:linear-gradient(145deg,' +
         esc(color) +
@@ -815,10 +818,41 @@
       return;
     }
     el.dealsList.innerHTML = rows
-      .map(function (row) {
-        return dealCard(row.deal, row.store);
+      .map(function (row, index) {
+        return dealCard(row.deal, row.store, index);
       })
       .join("");
+    activateImages(el.dealsList);
+  }
+
+  /* Load a product photo when its card is close to the screen. */
+  function activateImages(root) {
+    var images = root.querySelectorAll(".deal-img[data-src]");
+    if (!images.length) return;
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(images, function (img) {
+        img.src = img.getAttribute("data-src");
+        img.removeAttribute("data-src");
+      });
+      return;
+    }
+    if (!activateImages.observer) {
+      activateImages.observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var img = entry.target;
+            img.src = img.getAttribute("data-src");
+            img.removeAttribute("data-src");
+            activateImages.observer.unobserve(img);
+          });
+        },
+        { rootMargin: "500px 0px" }
+      );
+    }
+    Array.prototype.forEach.call(images, function (img) {
+      activateImages.observer.observe(img);
+    });
   }
 
   function renderSaved() {
@@ -829,7 +863,7 @@
         var deal = all.filter(function (d) {
           return d.id === id;
         })[0];
-        return deal ? dealCard(deal, map[deal.storeId]) : "";
+        return deal ? dealCard(deal, map[deal.storeId], 0) : "";
       })
       .filter(Boolean);
 
@@ -838,6 +872,7 @@
       : '<div class="empty"><span class="emoji">💚</span><strong>Nothing saved yet</strong>' +
         '<span class="tiny">Tap the heart on a deal to keep it here.</span></div>';
 
+    activateImages(el.savedList);
     el.savedBadge.hidden = !saved.length;
     el.savedBadge.textContent = saved.length > 99 ? "99+" : String(saved.length);
   }
