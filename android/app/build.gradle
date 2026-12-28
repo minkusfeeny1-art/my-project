@@ -1,0 +1,57 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "tn.appname.tbd"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "tn.appname.tbd"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = ["src/main/assets"]
+        }
+    }
+}
+
+// Copy the web app into the APK before every build, so there is only one copy
+// of the source to edit.
+def webRoot = rootProject.projectDir.parentFile
+def assetTarget = file("$buildDir/generated/webassets/www")
+
+tasks.register("copyWebApp", Copy) {
+    from(webRoot) {
+        include "index.html"
+        include "styles.css"
+        include "app.js"
+        include "sw.js"
+        include "manifest.webmanifest"
+        include "data/**"
+        include "assets/icons/**"
+    }
+    into assetTarget
+}
+
+android.sourceSets.main.assets.srcDirs += [file("$buildDir/generated/webassets")]
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebApp")
+}
