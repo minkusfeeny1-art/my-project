@@ -112,6 +112,7 @@ public class DealCheckJobService extends JobService {
             if (id.isEmpty()) continue;
             allIds.add(id);
             if (known.contains(id)) continue;
+            if (!isAvailable(deal)) continue;
             if (!followed.contains(deal.optString("storeId"))) continue;
 
             double price = deal.optDouble("price", 0);
@@ -147,6 +148,20 @@ public class DealCheckJobService extends JobService {
         if (matched.size() > 1) body.append(" +").append(matched.size() - 1).append(" more deals.");
 
         Notifications.show(this, "🔥 New deal at " + storeName + "!", body.toString());
+    }
+
+    /** Only notify for deals in stock and inside their validity dates. */
+    private static boolean isAvailable(JSONObject deal) {
+        if (!deal.optBoolean("stock", true)) return false;
+        if (!deal.optBoolean("available", true)) return false;
+        if (deal.optBoolean("soldOut", false)) return false;
+
+        String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+        String end = deal.optString("end", "");
+        if (end.length() >= 10 && end.substring(0, 10).compareTo(today) < 0) return false;
+        String start = deal.optString("start", "");
+        if (start.length() >= 10 && start.substring(0, 10).compareTo(today) > 0) return false;
+        return true;
     }
 
     private JSONArray fetchDeals(String feedUrl) throws Exception {

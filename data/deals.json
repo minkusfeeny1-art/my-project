@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T16:24:37.564Z",
+  "updated": "2026-12-28T22:06:37.952Z",
   "source": "App Name TBD",
   "stores": [
     {
@@ -98,10 +98,12 @@
       "title": "Manteau long en laine mélangée",
       "category": "women",
       "emoji": "🧥",
+      "image": "assets/products/coat.jpg",
       "price": 149.9,
       "oldPrice": 249.9,
       "start": "2026-12-20",
       "end": "2027-01-10",
+      "stock": true,
       "url": "https://zen.com.tn/fr/tn/1441-promotion-femme"
     },
     {
@@ -110,10 +112,12 @@
       "title": "Mini style days — kids outfit set",
       "category": "kids",
       "emoji": "🧒",
+      "image": "assets/products/kids.jpg",
       "price": 44.9,
       "oldPrice": 64.9,
       "start": "2026-12-11",
       "end": "2026-12-31",
+      "stock": true,
       "url": "https://zen.com.tn/fr/tn/175-nouveautes-enfant"
     },
     {
@@ -122,11 +126,13 @@
       "title": "Sweat-shirt col rond homme",
       "category": "men",
       "emoji": "👕",
+      "image": "assets/products/shirts.jpg",
       "price": 62.9,
       "oldPrice": 89.9,
       "start": "2026-12-24",
       "end": "2027-01-15",
-      "url": "https://zen.com.tn"
+      "stock": true,
+      "url": "https://zen.com.tn/fr/tn/1441-promotion-homme"
     },
     {
       "id": "peak-001",
@@ -134,11 +140,13 @@
       "title": "Running shoes Taichi 3.0",
       "category": "sneakers",
       "emoji": "👟",
+      "image": "assets/products/sneakers.jpg",
       "price": 129,
       "oldPrice": 189,
       "start": "2026-12-26",
       "end": "2027-01-08",
-      "url": "https://peaksports.tn"
+      "stock": true,
+      "url": "https://peaksports.tn/collections/shoes"
     },
     {
       "id": "peak-002",
@@ -146,11 +154,13 @@
       "title": "Training hoodie winter edition",
       "category": "sportswear",
       "emoji": "🧥",
+      "image": "assets/products/sportswear.jpg",
       "price": 79,
       "oldPrice": 119,
       "start": "2026-12-26",
       "end": "2027-01-12",
-      "url": "https://peaksports.tn"
+      "stock": true,
+      "url": "https://peaksports.tn/collections/hoodies"
     },
     {
       "id": "hummel-001",
@@ -158,10 +168,12 @@
       "title": "Handball jersey chevron pack",
       "category": "sportswear",
       "emoji": "🏃",
+      "image": "assets/products/sportswear.jpg",
       "price": 89,
       "oldPrice": 130,
       "start": "2026-12-22",
       "end": "2027-01-05",
+      "stock": true,
       "url": "https://hummel.tn"
     },
     {
@@ -170,10 +182,12 @@
       "title": "Indoor court sneakers",
       "category": "sneakers",
       "emoji": "👟",
+      "image": "assets/products/sneakers.jpg",
       "price": 145,
       "oldPrice": 210,
       "start": "2026-12-22",
       "end": "2027-01-20",
+      "stock": true,
       "url": "https://hummel.tn"
     },
     {
@@ -182,10 +196,12 @@
       "title": "Chemise slim fit coton stretch",
       "category": "men",
       "emoji": "👔",
+      "image": "assets/products/shirts.jpg",
       "price": 54.9,
       "oldPrice": 79.9,
       "start": "2026-12-18",
       "end": "2027-01-06",
+      "stock": true,
       "url": "https://exist.com.tn"
     },
     {
@@ -194,10 +210,12 @@
       "title": "Blouson matelassé hiver",
       "category": "men",
       "emoji": "🧥",
+      "image": "assets/products/coat.jpg",
       "price": 119,
       "oldPrice": 169,
       "start": "2026-12-18",
       "end": "2027-01-25",
+      "stock": true,
       "url": "https://exist.com.tn"
     },
     {
@@ -206,10 +224,12 @@
       "title": "Sneakers casual canvas",
       "category": "sneakers",
       "emoji": "👟",
+      "image": "assets/products/sneakers.jpg",
       "price": 69.9,
       "oldPrice": 99.9,
       "start": "2026-12-27",
       "end": "2027-01-09",
+      "stock": true,
       "url": "https://exist.com.tn"
     },
     {
@@ -218,10 +238,12 @@
       "title": "Montre acier cadran noir",
       "category": "accessories",
       "emoji": "⌚",
+      "image": "assets/products/accessories.jpg",
       "price": 89.9,
       "oldPrice": 119.9,
       "start": "2026-12-27",
       "end": "2027-01-31",
+      "stock": true,
       "url": "https://exist.com.tn"
     },
     {
@@ -230,10 +252,12 @@
       "title": "Tenue de fête femme — robe satin",
       "category": "women",
       "emoji": "👗",
+      "image": "assets/products/coat.jpg",
       "price": 139,
       "oldPrice": 199,
       "start": "2026-12-26",
       "end": "2027-01-06",
+      "stock": true,
       "url": "https://ha.com.tn"
     },
     {
@@ -242,10 +266,12 @@
       "title": "Sac à main cuir grainé",
       "category": "accessories",
       "emoji": "👜",
+      "image": "assets/products/accessories.jpg",
       "price": 79,
       "oldPrice": 119,
       "start": "2026-12-26",
       "end": "2027-01-18",
+      "stock": true,
       "url": "https://ha.com.tn"
     },
     {
@@ -254,10 +280,12 @@
       "title": "Chemise homme réveillon 2027",
       "category": "men",
       "emoji": "👔",
+      "image": "assets/products/shirts.jpg",
       "price": 69,
       "oldPrice": 99,
       "start": "2026-12-26",
       "end": "2027-01-06",
+      "stock": true,
       "url": "https://ha.com.tn"
     },
     {
@@ -266,10 +294,12 @@
       "title": "Winter coat girl 4–14 years",
       "category": "kids",
       "emoji": "🧒",
+      "image": "assets/products/kids.jpg",
       "price": 59.99,
       "oldPrice": 89.99,
       "start": "2026-12-19",
       "end": "2027-01-14",
+      "stock": true,
       "url": "https://lcwaikiki.tn"
     },
     {
@@ -278,10 +308,12 @@
       "title": "Basic t-shirt 3 pack men",
       "category": "men",
       "emoji": "👕",
+      "image": "assets/products/shirts.jpg",
       "price": 29.99,
       "oldPrice": 49.99,
       "start": "2026-12-19",
       "end": "2027-01-30",
+      "stock": true,
       "url": "https://lcwaikiki.tn"
     },
     {
@@ -290,10 +322,12 @@
       "title": "Puffer jacket women beige",
       "category": "women",
       "emoji": "🧥",
+      "image": "assets/products/coat.jpg",
       "price": 84.99,
       "oldPrice": 129.99,
       "start": "2026-12-23",
       "end": "2027-01-11",
+      "stock": true,
       "url": "https://lcwaikiki.tn"
     },
     {
@@ -302,10 +336,12 @@
       "title": "Straight jeans high waist",
       "category": "women",
       "emoji": "👖",
+      "image": "assets/products/jeans.jpg",
       "price": 45.99,
       "oldPrice": 69.99,
       "start": "2026-12-21",
       "end": "2027-01-15",
+      "stock": true,
       "url": "https://defacto.com.tn"
     },
     {
@@ -314,10 +350,12 @@
       "title": "Kids tracksuit set",
       "category": "kids",
       "emoji": "🧒",
+      "image": "assets/products/kids.jpg",
       "price": 39.99,
       "oldPrice": 64.99,
       "start": "2026-12-21",
       "end": "2027-01-08",
+      "stock": true,
       "url": "https://defacto.com.tn"
     },
     {
@@ -326,10 +364,12 @@
       "title": "Sneakers chunky sole",
       "category": "sneakers",
       "emoji": "👟",
+      "image": "assets/products/sneakers.jpg",
       "price": 49.99,
       "oldPrice": 79.99,
       "start": "2026-12-27",
       "end": "2027-01-22",
+      "stock": true,
       "url": "https://defacto.com.tn"
     },
     {
@@ -338,10 +378,12 @@
       "title": "Sports socks 5 pair bundle",
       "category": "accessories",
       "emoji": "🧦",
+      "image": "assets/products/accessories.jpg",
       "price": 18.9,
       "oldPrice": 29.9,
       "start": "2026-12-25",
       "end": "2027-01-07",
+      "stock": true,
       "url": "https://www.jumia.com.tn"
     },
     {
@@ -350,10 +392,12 @@
       "title": "Football boots firm ground",
       "category": "sneakers",
       "emoji": "👟",
+      "image": "assets/products/sneakers.jpg",
       "price": 79,
       "oldPrice": 139,
       "start": "2026-12-25",
       "end": "2027-01-17",
+      "stock": true,
       "url": "https://www.jumia.com.tn"
     },
     {
@@ -362,10 +406,12 @@
       "title": "Smart watch fitness tracker",
       "category": "accessories",
       "emoji": "⌚",
+      "image": "assets/products/accessories.jpg",
       "price": 159,
       "oldPrice": 249,
       "start": "2026-12-26",
       "end": "2027-01-05",
+      "stock": true,
       "url": "https://www.mytek.tn"
     },
     {
@@ -374,10 +420,12 @@
       "title": "Wireless earbuds sport",
       "category": "accessories",
       "emoji": "🎧",
+      "image": "assets/products/accessories.jpg",
       "price": 89,
       "oldPrice": 129,
       "start": "2026-12-26",
       "end": "2027-01-12",
+      "stock": true,
       "url": "https://www.mytek.tn"
     },
     {
@@ -386,10 +434,12 @@
       "title": "Flash sale — men's shirts stack",
       "category": "men",
       "emoji": "👔",
+      "image": "assets/products/shirts.jpg",
       "price": 25,
       "oldPrice": 69,
       "start": "2026-12-27",
       "end": "2027-01-03",
+      "stock": true,
       "url": "https://dstock.com.tn"
     },
     {
@@ -398,10 +448,12 @@
       "title": "Flash sale — women's knitwear",
       "category": "women",
       "emoji": "🧶",
+      "image": "assets/products/coat.jpg",
       "price": 35,
       "oldPrice": 89,
       "start": "2026-12-27",
       "end": "2027-01-03",
+      "stock": true,
       "url": "https://dstock.com.tn"
     },
     {
@@ -410,10 +462,12 @@
       "title": "Oversized puffer jacket unisex",
       "category": "women",
       "emoji": "🧥",
+      "image": "assets/products/coat.jpg",
       "price": 99,
       "oldPrice": 159,
       "start": "2026-12-23",
       "end": "2027-01-20",
+      "stock": true,
       "url": "https://barsha.com.tn"
     },
     {
@@ -422,10 +476,12 @@
       "title": "Cargo pants wide leg",
       "category": "men",
       "emoji": "👖",
+      "image": "assets/products/jeans.jpg",
       "price": 59,
       "oldPrice": 89,
       "start": "2026-12-23",
       "end": "2027-01-28",
+      "stock": true,
       "url": "https://barsha.com.tn"
     }
   ]

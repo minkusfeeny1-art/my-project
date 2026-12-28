@@ -8,6 +8,7 @@
   var FEED_URL =
     "https://raw.githubusercontent.com/minkusfeeny1-art/my-project/main/data/deals.json";
   var STORAGE_KEY = "appname.tbd.v2";
+  var ACCOUNTS_KEY = "appname.tbd.accounts.v1";
 
   var CATEGORIES = [
     { id: "all", label: "All deals" },
@@ -34,6 +35,7 @@
   var COLOR_CHOICES = ["#E4002B", "#C8102E", "#DB2777", "#7C3AED", "#4F46E5", "#2563EB", "#0EA5E9", "#10B981", "#F59E0B", "#F68B1E", "#111827", "#0F172A"];
 
   var state = null;
+  var authMode = "signup";
   var editingStoreId = null;
   var draftEmoji = "🏷️";
   var draftColor = "#4F46E5";
@@ -50,6 +52,8 @@
     return {
       version: 2,
       onboarded: false,
+      guest: false,
+      account: null,
       theme: "auto",
       stores: [],
       favorites: [],
@@ -87,6 +91,7 @@
     if (!Array.isArray(merged.favorites)) merged.favorites = [];
     if (!Array.isArray(merged.seen)) merged.seen = [];
     if (!Array.isArray(merged.feed)) merged.feed = [];
+    if (!merged.account || typeof merged.account !== "object") merged.account = null;
     return merged;
   }
 
@@ -170,17 +175,39 @@
     });
   }
 
+  /* A deal is shown only when it is in stock and inside its validity dates. */
+  function isAvailable(deal) {
+    if (!deal || !deal.id) return false;
+    if (deal.stock === false || deal.available === false || deal.soldOut === true) return false;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var end = parseDate(deal.end);
+    if (end && end.getTime() < today.getTime()) return false;
+    var start = parseDate(deal.start);
+    if (start && start.getTime() > today.getTime()) return false;
+    return true;
+  }
+
+  function productUrl(deal, store) {
+    if (deal && deal.url) return deal.url;
+    return store && store.url ? store.url : "";
+  }
+
   function allDeals() {
     var byId = {};
     (window.SEED_DEALS || []).forEach(function (d) {
       byId[d.id] = d;
     });
     (state.feed || []).forEach(function (d) {
-      if (d && d.id) byId[d.id] = d;
+      if (!d || !d.id) return;
+      /* Feed values win, but a missing photo or link keeps the bundled one. */
+      byId[d.id] = Object.assign({}, byId[d.id] || {}, d);
     });
-    return Object.keys(byId).map(function (id) {
-      return byId[id];
-    });
+    return Object.keys(byId)
+      .map(function (id) {
+        return byId[id];
+      })
+      .filter(isAvailable);
   }
 
   function toast(message) {
@@ -300,6 +327,166 @@
     };
   }
 
+  /* ---------------------------- Accounts ---------------------------- */
+
+  function loadAccounts() {
+    try {
+      var list = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveAccounts(list) {
+    try {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Keep the password out of plain text. The hash never leaves the device. */
+  function hashPassword(email, password) {
+    var text = String(email).toLowerCase() + "::" + String(password);
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      var bytes = new TextEncoder().encode(text);
+      return window.crypto.subtle.digest("SHA-256", bytes).then(function (buffer) {
+        return Array.prototype.map
+          .call(new Uint8Array(buffer), function (b) {
+            return ("0" + b.toString(16)).slice(-2);
+          })
+          .join("");
+      });
+    }
+    /* file:// has no crypto.subtle; this keeps the value unreadable anyway. */
+    var h = 5381;
+    for (var i = 0; i < text.length; i++) {
+      h = (h * 33 + text.charCodeAt(i)) | 0;
+    }
+    return Promise.resolve("djb2" + (h >>> 0).toString(16));
+  }
+
+  function showAuth() {
+    el.main.hidden = true;
+    el.onboarding.hidden = true;
+    el.auth.hidden = false;
+    setAuthMode("signup");
+    el.authPassword.value = "";
+    el.authError.hidden = true;
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    var signup = mode === "signup";
+    el.tabSignup.classList.toggle("is-active", signup);
+    el.tabLogin.classList.toggle("is-active", !signup);
+    el.tabSignup.setAttribute("aria-selected", signup ? "true" : "false");
+    el.tabLogin.setAttribute("aria-selected", signup ? "false" : "true");
+    $("auth-name-field").hidden = !signup;
+    el.authSubmit.textContent = signup ? "Create my account" : "Log in";
+    el.authPassword.setAttribute("autocomplete", signup ? "new-password" : "current-password");
+    el.authError.hidden = true;
+  }
+
+  function authError(message) {
+    el.authError.textContent = message;
+    el.authError.hidden = false;
+  }
+
+  function finishAuth(account) {
+    var known = loadState();
+    var sameUser = known.account && known.account.id === account.id;
+    state.account = { id: account.id, name: account.name, email: account.email };
+    state.guest = false;
+    if (!sameUser) {
+      state.onboarded = false;
+      state.stores = [];
+      state.favorites = [];
+    }
+    saveState();
+    el.auth.hidden = true;
+    el.authPassword.value = "";
+    if (state.onboarded && state.stores.length) {
+      startApp();
+      renderAll();
+    } else {
+      el.onboarding.hidden = false;
+      renderOnboarding();
+    }
+  }
+
+  function submitAuth(event) {
+    event.preventDefault();
+    var signup = authMode === "signup";
+    var name = el.authName.value.trim();
+    var email = el.authEmail.value.trim().toLowerCase();
+    var password = el.authPassword.value;
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      authError("Write a valid email address.");
+      return;
+    }
+    if (password.length < 6) {
+      authError("The password needs 6 letters or more.");
+      return;
+    }
+    if (signup && name.length < 2) {
+      authError("Write your name (2 letters or more).");
+      return;
+    }
+
+    var accounts = loadAccounts();
+    var existing = accounts.filter(function (a) {
+      return a.email === email;
+    })[0];
+
+    el.authSubmit.disabled = true;
+    hashPassword(email, password)
+      .then(function (hash) {
+        el.authSubmit.disabled = false;
+        if (signup) {
+          if (existing) {
+            authError("This email already has an account. Use Log in.");
+            return;
+          }
+          var account = {
+            id: "u-" + Date.now().toString(36),
+            name: name,
+            email: email,
+            hash: hash,
+            createdAt: new Date().toISOString()
+          };
+          accounts.push(account);
+          saveAccounts(accounts);
+          finishAuth(account);
+          toast("Welcome, " + (account.name || account.email) + "!");
+          return;
+        }
+        if (!existing || existing.hash !== hash) {
+          authError("Email or password is not correct.");
+          return;
+        }
+        finishAuth(existing);
+        toast("Welcome back, " + (existing.name || existing.email) + "!");
+      })
+      .catch(function () {
+        el.authSubmit.disabled = false;
+        authError("Something went wrong. Try again.");
+      });
+  }
+
+  function logOut() {
+    if (!window.confirm("Log out of this account? Your saved deals stay on this device.")) return;
+    state.account = null;
+    state.guest = false;
+    state.onboarded = false;
+    saveState();
+    renderAll();
+    showAuth();
+  }
+
   /* ------------------------------ Feed ------------------------------ */
 
   function notify(title, body) {
@@ -346,7 +533,7 @@
       return s.id;
     });
     var candidates = fresh.filter(function (d) {
-      return followed.indexOf(d.storeId) !== -1 && matchesFilters(d);
+      return followed.indexOf(d.storeId) !== -1 && isAvailable(d) && matchesFilters(d);
     });
 
     state.seen = known.concat(
@@ -469,19 +656,30 @@
     var color = store && store.color ? store.color : "#4F46E5";
     var icon = deal.emoji || (store && store.icon) || "🏷️";
     var saved = state.favorites.indexOf(deal.id) !== -1;
+    var badge = pct > 0 ? '<span class="discount-badge">-' + pct + "%</span>" : "";
+    var art = deal.image
+      ? '<div class="deal-art has-img">' +
+        badge +
+        '<img class="deal-img" src="' +
+        esc(deal.image) +
+        '" alt="' +
+        esc(deal.title) +
+        '" loading="lazy" decoding="async" />' +
+        "</div>"
+      : '<div class="deal-art" style="background:linear-gradient(145deg,' +
+        esc(color) +
+        ",#00000055)\">" +
+        badge +
+        "<span>" +
+        esc(icon) +
+        "</span>" +
+        "</div>";
 
     return (
       '<article class="deal-card" data-deal="' +
       esc(deal.id) +
       '">' +
-      '<div class="deal-art" style="background:linear-gradient(145deg,' +
-      esc(color) +
-      ",#00000055)\">" +
-      (pct > 0 ? '<span class="discount-badge">-' + pct + "%</span>" : "") +
-      "<span>" +
-      esc(icon) +
-      "</span>" +
-      "</div>" +
+      art +
       '<div class="deal-body">' +
       '<div class="deal-top">' +
       '<span class="deal-store"><span class="dot" style="background:' +
@@ -493,6 +691,7 @@
       "<span>" +
       esc(CATEGORY_LABELS[deal.category] || "Deal") +
       "</span>" +
+      '<span class="stock-tag">In stock</span>' +
       "</div>" +
       '<h3 class="deal-title">' +
       esc(deal.title) +
@@ -674,6 +873,40 @@
       " favourite(s), " +
       state.stores.length +
       " store(s).";
+    renderAccountCard();
+  }
+
+  function renderAccountCard() {
+    if (!el.accountCard) return;
+    var account = state.account;
+    if (!account) {
+      el.accountCard.innerHTML =
+        '<h3 class="card-title">Account</h3>' +
+        '<p class="tiny muted">You are using the app without an account. Your data stays on this device.</p>' +
+        '<div class="btn-row">' +
+        '<button type="button" class="btn btn-primary" id="btn-open-auth">Sign up</button>' +
+        "</div>";
+      return;
+    }
+    el.accountCard.innerHTML =
+      '<h3 class="card-title">Account</h3>' +
+      '<div class="account-row">' +
+      '<span class="avatar">' +
+      esc((account.name || account.email || "?").slice(0, 1).toUpperCase()) +
+      "</span>" +
+      "<div>" +
+      '<div class="store-name">' +
+      esc(account.name || "Member") +
+      "</div>" +
+      '<div class="tiny muted">' +
+      esc(account.email || "") +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<p class="tiny muted">Signed in on this device. Your stores, saved deals and alert rules belong to this account.</p>' +
+      '<div class="btn-row">' +
+      '<button type="button" class="btn btn-outline" id="btn-logout">Log out</button>' +
+      "</div>";
   }
 
   function renderAll() {
@@ -858,8 +1091,8 @@
     }
     state = defaultState();
     el.main.hidden = true;
-    el.onboarding.hidden = false;
-    renderOnboarding();
+    el.onboarding.hidden = true;
+    showAuth();
     toast("App reset");
   }
 
@@ -919,7 +1152,14 @@
         var deal = allDeals().filter(function (d) {
           return d.id === targetId;
         })[0];
-        if (deal) openExternal(deal.url);
+        if (deal) {
+          var url = productUrl(deal, storesById()[deal.storeId]);
+          if (!url) {
+            toast("This deal has no product link yet");
+            return;
+          }
+          openExternal(url);
+        }
         return;
       }
 
@@ -994,6 +1234,44 @@
     $("store-cancel").addEventListener("click", closeStoreDialog);
     el.storeForm.addEventListener("submit", saveStoreForm);
 
+    el.tabSignup.addEventListener("click", function () {
+      setAuthMode("signup");
+    });
+    el.tabLogin.addEventListener("click", function () {
+      setAuthMode("login");
+    });
+    el.authForm.addEventListener("submit", submitAuth);
+    el.authSkip.addEventListener("click", function () {
+      state.guest = true;
+      saveState();
+      el.auth.hidden = true;
+      if (state.onboarded && state.stores.length) {
+        startApp();
+      } else {
+        el.onboarding.hidden = false;
+        renderOnboarding();
+      }
+    });
+    el.accountCard.addEventListener("click", function (event) {
+      if (event.target.closest("#btn-logout")) {
+        logOut();
+      } else if (event.target.closest("#btn-open-auth")) {
+        showAuth();
+      }
+    });
+
+    /* Hide a product photo that the store no longer serves. */
+    document.addEventListener(
+      "error",
+      function (event) {
+        var img = event.target;
+        if (img && img.classList && img.classList.contains("deal-img")) {
+          img.classList.add("is-broken");
+        }
+      },
+      true
+    );
+
     el.themeBtn.addEventListener("click", cycleTheme);
     el.refresh.addEventListener("click", function () {
       refreshFeed(true);
@@ -1045,6 +1323,10 @@
   function startApp() {
     el.main.hidden = false;
     el.onboarding.hidden = true;
+    el.auth.hidden = true;
+    $("topbar-sub").textContent = state.account
+      ? "Hi " + (state.account.name || state.account.email) + " · deals in stock"
+      : "Tunisian fashion deals";
     switchView("deals");
     renderAll();
     refreshFeed(false);
@@ -1054,6 +1336,17 @@
     el = {
       boot: $("boot"),
       onboarding: $("onboarding"),
+      auth: $("auth"),
+      authForm: $("auth-form"),
+      authName: $("auth-name"),
+      authEmail: $("auth-email"),
+      authPassword: $("auth-password"),
+      authError: $("auth-error"),
+      authSubmit: $("auth-submit"),
+      authSkip: $("auth-skip"),
+      tabSignup: $("tab-signup"),
+      tabLogin: $("tab-login"),
+      accountCard: $("account-card"),
       onboardingStores: $("onboarding-stores"),
       main: $("main"),
       content: $("content"),
@@ -1103,9 +1396,11 @@
 
     if (state.onboarded && state.stores.length) {
       startApp();
-    } else {
+    } else if (state.account || state.guest) {
       el.onboarding.hidden = false;
       renderOnboarding();
+    } else {
+      showAuth();
     }
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {

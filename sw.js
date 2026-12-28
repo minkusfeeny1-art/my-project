@@ -2,7 +2,7 @@
    The app shell is cached on install, so the bundled deals still open
    without a network. The live feed is always requested fresh. */
 
-var CACHE = "appname-tbd-v1";
+var CACHE = "appname-tbd-v2";
 var SHELL = [
   "./",
   "index.html",
@@ -11,7 +11,14 @@ var SHELL = [
   "data/seed.js",
   "manifest.webmanifest",
   "assets/icons/icon-192.png",
-  "assets/icons/icon-512.png"
+  "assets/icons/icon-512.png",
+  "assets/products/coat.jpg",
+  "assets/products/shirts.jpg",
+  "assets/products/sneakers.jpg",
+  "assets/products/sportswear.jpg",
+  "assets/products/accessories.jpg",
+  "assets/products/kids.jpg",
+  "assets/products/jeans.jpg"
 ];
 
 self.addEventListener("install", function (event) {
@@ -49,10 +56,11 @@ self.addEventListener("fetch", function (event) {
   /* Never cache the live feed or anything from another origin. */
   if (url.origin !== location.origin || /deals\.json$/.test(url.pathname)) return;
 
+  /* Network first, so a new app version arrives at once.
+     The cache only answers when the phone is offline. */
   event.respondWith(
-    caches.match(request).then(function (hit) {
-      if (hit) return hit;
-      return fetch(request).then(function (response) {
+    fetch(request)
+      .then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
           caches.open(CACHE).then(function (cache) {
@@ -60,7 +68,9 @@ self.addEventListener("fetch", function (event) {
           });
         }
         return response;
-      });
-    })
+      })
+      .catch(function () {
+        return caches.match(request);
+      })
   );
 });

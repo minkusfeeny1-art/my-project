@@ -20,6 +20,51 @@
       <p>Loading deals…</p>
     </div>
 
+    <!-- Account: sign up / log in -->
+    <section id="auth" class="onboarding auth" hidden>
+      <div class="onboarding-inner">
+        <div class="onboarding-head">
+          <div class="brand-mark">🏷️</div>
+          <h1>Your deals, your account</h1>
+          <p class="muted">
+            Create an account to keep your stores, saved deals and alert rules
+            together. You can try the app without one.
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" id="tab-signup" role="tab" aria-selected="true">Sign up</button>
+          <button type="button" class="tab" id="tab-login" role="tab" aria-selected="false">Log in</button>
+        </div>
+
+        <form id="auth-form" class="auth-form" novalidate>
+          <label class="field" id="auth-name-field">
+            <span>Your name</span>
+            <input type="text" id="auth-name" autocomplete="name" maxlength="40" placeholder="Ahmed" />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="auth-email" autocomplete="email" required placeholder="you@example.com" inputmode="email" />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="6 letters or more" />
+          </label>
+
+          <p class="tiny muted" id="auth-error" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="auth-submit">Create my account</button>
+        </form>
+
+        <button type="button" class="btn btn-ghost btn-block" id="auth-skip">Continue without an account</button>
+        <p class="tiny muted center" id="auth-note">
+          The account stays on this device for now. Nothing is sent to a server.
+        </p>
+      </div>
+    </section>
+
     <!-- Onboarding -->
     <section id="onboarding" class="onboarding" hidden>
       <div class="onboarding-inner">
@@ -91,6 +136,9 @@
             <h2>Deal feed</h2>
             <p id="deals-count" class="tiny muted"></p>
           </div>
+          <p class="tiny muted filters-note" id="feed-note">
+            Only deals in stock and valid today are shown.
+          </p>
           <div id="deals-list" class="deal-list"></div>
         </section>
 
@@ -151,11 +199,13 @@
             </button>
           </div>
 
+          <div class="card settings-card" id="account-card"></div>
+
           <div class="card settings-card">
             <h3 class="card-title">Data</h3>
             <p class="tiny muted">
               Sample deals are bundled with the app. The live feed comes from a JSON file
-              stored on GitHub. Your own lists stay on this device.
+              stored on GitHub. Your own lists and your account stay on this device.
             </p>
             <dl class="kv">
               <dt>Feed URL</dt><dd id="feed-url" class="mono tiny">—</dd>
@@ -174,12 +224,12 @@
           <div class="card settings-card">
             <h3 class="card-title">About</h3>
             <p class="tiny muted">
-              App Name TBD · version 1.0 · placeholder name.
+              App Name TBD · version 1.1 · placeholder name.
               This app is not connected to any store account.
             </p>
             <p class="tiny muted">
-              Live scraping of store websites needs a small server. See the README
-              for the exact steps.
+              Live prices and product photos need a small server that reads the store
+              websites. See the README for the exact steps.
             </p>
           </div>
         </section>
