@@ -2,78 +2,264 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="description" content="Track fashion, clothing and sneaker deals from Tunisian online stores." />
+  <title>App Name TBD — Tunisian Deal Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="#top">My Project</a>
-      <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#features">Features</a>
-        <a href="#contact">Contact</a>
+  <div id="app" class="app-shell">
+
+    <!-- Loading -->
+    <div id="boot" class="boot">
+      <div class="boot-logo">🏷️</div>
+      <p>Loading deals…</p>
+    </div>
+
+    <!-- Onboarding -->
+    <section id="onboarding" class="onboarding" hidden>
+      <div class="onboarding-inner">
+        <div class="onboarding-head">
+          <div class="brand-mark">🏷️</div>
+          <h1>App Name TBD</h1>
+          <p class="muted">
+            Follow Tunisian fashion, sportswear and sneaker stores.
+            We show you price drops and promotions in one clean feed.
+          </p>
+        </div>
+
+        <div class="onboarding-note">
+          <span>Step 1 of 1</span>
+          <span class="muted">Pick the stores you want to follow</span>
+        </div>
+
+        <div id="onboarding-stores" class="store-grid"></div>
+
+        <div class="onboarding-actions">
+          <button type="button" class="btn btn-ghost" id="onboarding-all">Select all</button>
+          <button type="button" class="btn btn-ghost" id="onboarding-none">Clear</button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-block" id="onboarding-start">
+          Start tracking
+        </button>
+        <p class="tiny muted center">
+          You can add your own websites later in <strong>Stores</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Main app -->
+    <div id="main" class="main" hidden>
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="topbar-title">
+            <span class="brand-mark small">🏷️</span>
+            <div>
+              <h1>App Name TBD</h1>
+              <p id="topbar-sub" class="tiny muted">Tunisian fashion deals</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button type="button" class="icon-btn" id="btn-refresh" aria-label="Check for new deals" title="Check for new deals">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6a5.9 5.9 0 0 1 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-theme" aria-label="Switch theme" title="Switch theme">
+              <svg class="ico-light" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+              <svg class="ico-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="searchbar" id="searchbar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+          <input type="search" id="search" placeholder="Search deals (jacket, sneakers, Zen…)" autocomplete="off" />
+        </div>
+
+        <nav class="chips" id="category-chips" aria-label="Categories"></nav>
+        <div class="chips chips-stores" id="store-chips" aria-label="Stores"></div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- Deals -->
+        <section id="view-deals" class="view">
+          <div class="view-head">
+            <h2>Deal feed</h2>
+            <p id="deals-count" class="tiny muted"></p>
+          </div>
+          <div id="deals-list" class="deal-list"></div>
+        </section>
+
+        <!-- Saved -->
+        <section id="view-saved" class="view" hidden>
+          <div class="view-head">
+            <h2>Saved deals</h2>
+            <p class="tiny muted">Bookmark a deal to buy it later.</p>
+          </div>
+          <div id="saved-list" class="deal-list"></div>
+        </section>
+
+        <!-- Stores -->
+        <section id="view-stores" class="view" hidden>
+          <div class="view-head">
+            <h2>Stores</h2>
+            <p class="tiny muted">Follow, edit, or add your own websites.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btn-add-store">+ Add a website</button>
+          <div id="stores-list" class="store-list"></div>
+        </section>
+
+        <!-- Alerts -->
+        <section id="view-alerts" class="view" hidden>
+          <div class="view-head">
+            <h2>Alerts</h2>
+            <p class="tiny muted">Set the rules for notifications. No spam.</p>
+          </div>
+
+          <div class="card settings-card">
+            <label class="switch-row">
+              <span>
+                <strong>Deal notifications</strong>
+                <span class="tiny muted">Alert me when a new matching deal appears.</span>
+              </span>
+              <input type="checkbox" id="notify-toggle" class="switch" />
+            </label>
+
+            <div class="field">
+              <label for="max-price">Only notify under this price (TND)</label>
+              <div class="field-row">
+                <input type="number" id="max-price" min="0" step="5" inputmode="decimal" placeholder="No limit" />
+                <span class="tiny muted">TND</span>
+              </div>
+              <p class="tiny muted">Example: 60 keeps alerts to cheap items only.</p>
+            </div>
+
+            <div class="field">
+              <label for="min-discount">Only notify for this discount or more (%)</label>
+              <div class="field-row">
+                <input type="range" id="min-discount" min="0" max="90" step="5" />
+                <output id="min-discount-out" class="pill">0%</output>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-block" id="btn-test-notification">
+              Send a test notification
+            </button>
+          </div>
+
+          <div class="card settings-card">
+            <h3 class="card-title">Data</h3>
+            <p class="tiny muted">
+              Sample deals are bundled with the app. The live feed comes from a JSON file
+              stored on GitHub. Your own lists stay on this device.
+            </p>
+            <dl class="kv">
+              <dt>Feed URL</dt><dd id="feed-url" class="mono tiny">—</dd>
+              <dt>Last check</dt><dd id="last-check" class="tiny">Never</dd>
+              <dt>Deals loaded</dt><dd id="deal-count-kv" class="tiny">0</dd>
+            </dl>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" id="btn-export">Export my data</button>
+              <button type="button" class="btn btn-outline" id="btn-import">Import data</button>
+              <button type="button" class="btn btn-ghost danger" id="btn-reset">Reset app</button>
+            </div>
+            <input type="file" id="import-file" accept="application/json" hidden />
+            <p class="tiny muted" id="storage-note"></p>
+          </div>
+
+          <div class="card settings-card">
+            <h3 class="card-title">About</h3>
+            <p class="tiny muted">
+              App Name TBD · version 1.0 · placeholder name.
+              This app is not connected to any store account.
+            </p>
+            <p class="tiny muted">
+              Live scraping of store websites needs a small server. See the README
+              for the exact steps.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main sections">
+        <button type="button" class="nav-btn is-active" data-view="deals">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2H4V4Zm0 5h16v2H4V9Zm0 5h10v2H4v-2Zm0 5h10v2H4v-2Z"/></svg>
+          <span>Deals</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9.33-8.07A5.5 5.5 0 0 1 12 5.5a5.5 5.5 0 0 1 9.33 7.43C19 16.65 12 21 12 21Z"/></svg>
+          <span>Saved</span>
+          <span class="nav-badge" id="saved-badge" hidden></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="stores">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v3H4V4Zm1 5h14v11H5V9Zm4 2v2h6v-2H9Z"/></svg>
+          <span>Stores</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="alerts">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6Zm0 18a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3Z"/></svg>
+          <span>Alerts</span>
+        </button>
       </nav>
     </div>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap">
-        <h1>My Project</h1>
-        <p class="lead">
-          A simple starting page. Change the text, add your own sections,
-          and make it yours.
-        </p>
-        <a class="button" href="#about">Learn more</a>
-      </div>
-    </section>
+    <!-- Add / edit store sheet -->
+    <dialog id="store-dialog" class="sheet">
+      <form method="dialog" id="store-form" class="sheet-inner">
+        <header class="sheet-head">
+          <h2 id="store-dialog-title">Add a website</h2>
+          <button type="button" class="icon-btn" id="store-dialog-close" aria-label="Close">✕</button>
+        </header>
 
-    <section id="about" class="section">
-      <div class="wrap">
-        <h2>About</h2>
-        <p>
-          This page uses plain HTML and CSS. It has no build step and no
-          dependencies. Open <code>index.html</code> in a browser to see it.
-        </p>
-      </div>
-    </section>
+        <label class="field">
+          <span>Store name</span>
+          <input type="text" id="store-name" required maxlength="40" placeholder="Example: My favourite shop" />
+        </label>
 
-    <section id="features" class="section alt">
-      <div class="wrap">
-        <h2>Features</h2>
-        <ul class="cards">
-          <li class="card">
-            <h3>Small</h3>
-            <p>Two files: one for the page, one for the styles.</p>
-          </li>
-          <li class="card">
-            <h3>Fast</h3>
-            <p>No scripts and no external fonts, so it loads at once.</p>
-          </li>
-          <li class="card">
-            <h3>Responsive</h3>
-            <p>The layout fits phones and large screens.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+        <label class="field">
+          <span>Website address</span>
+          <input type="url" id="store-url" required placeholder="https://example.tn" inputmode="url" />
+        </label>
 
-    <section id="contact" class="section">
-      <div class="wrap">
-        <h2>Contact</h2>
-        <p>
-          Put your email or a link here. This section is only text for now.
-        </p>
-      </div>
-    </section>
-  </main>
+        <label class="field">
+          <span>Main category</span>
+          <select id="store-category">
+            <option value="mixed">Mixed / All</option>
+            <option value="men">Men's Clothing</option>
+            <option value="women">Women's Clothing</option>
+            <option value="kids">Kids</option>
+            <option value="sneakers">Sneakers &amp; Footwear</option>
+            <option value="sportswear">Sportswear</option>
+            <option value="accessories">Accessories</option>
+          </select>
+        </label>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 My Project</p>
-    </div>
-  </footer>
+        <div class="field">
+          <span>Icon</span>
+          <div class="emoji-picker" id="emoji-picker"></div>
+        </div>
+
+        <div class="field">
+          <span>Colour</span>
+          <div class="color-picker" id="color-picker"></div>
+        </div>
+
+        <p class="tiny muted" id="store-form-error" hidden></p>
+
+        <footer class="sheet-actions">
+          <button type="button" class="btn btn-ghost" id="store-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="store-save">Save store</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="data/seed.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
