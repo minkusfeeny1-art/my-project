@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T12:45:45.464Z",
+  "updated": "2026-12-29T18:40:22.941Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -44,17 +44,6 @@
       "url": "https://www.tunisianet.com.tn/batterie-pour-pc-portable/16190-batterie-pour-pc-portable-acer-4710.html"
     },
     {
-      "id": "peak-8895580471495",
-      "storeId": "peak",
-      "title": "TAICHI SLIP ON 4.0",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/ET262837JALLBLACK_01.png?v=1790158018",
-      "price": 99.91,
-      "oldPrice": 399,
-      "stock": true,
-      "url": "https://peaksports.tn/products/chaussure-taichi-slip-on-4-1"
-    },
-    {
       "id": "peak-8423097467079",
       "storeId": "peak",
       "title": "FLASH PLUS",
@@ -97,17 +86,6 @@
       "oldPrice": 599,
       "stock": true,
       "url": "https://peaksports.tn/products/chaussure-nitro-sprint-1"
-    },
-    {
-      "id": "peak-8877651198151",
-      "storeId": "peak",
-      "title": "TAICHI ROCKET RUN",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT54447HWHITEBLACK_01.jpg?v=1788252241",
-      "price": 149.92,
-      "oldPrice": 449,
-      "stock": true,
-      "url": "https://peaksports.tn/products/peak-taichi-rocket-run-blanc-noir-ext54447h"
     },
     {
       "id": "peak-8586139173063",
@@ -1131,17 +1109,6 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
-    },
-    {
-      "id": "peak-15516499607751",
-      "storeId": "peak",
-      "title": "WIND SPEED 3.0",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261158H-BLACK-WHITE_01_bad442bf-d9f4-426b-b7fc-20d4d848f70f.png?v=1795532572",
-      "price": 289.91,
-      "oldPrice": 579,
-      "stock": true,
-      "url": "https://peaksports.tn/products/peak-wind-speed-3-0-blanc-vert-violet-ext261118h"
     },
     {
       "id": "tunisianet-45813",
