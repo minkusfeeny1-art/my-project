@@ -2,7 +2,7 @@
    The app shell is cached on install, so the bundled deals still open
    without a network. The live feed is always requested fresh. */
 
-var CACHE = "appname-tbd-v4";
+var CACHE = "appname-tbd-v5";
 var SHELL = [
   "./",
   "index.html",

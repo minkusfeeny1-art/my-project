@@ -823,36 +823,54 @@
       })
       .join("");
     activateImages(el.dealsList);
+    loadNearScreen();
+  }
+
+  /* Load a photo now, from the real address in data-src. */
+  function showPhoto(img) {
+    var src = img.getAttribute("data-src");
+    if (!src) return;
+    img.src = src;
+    img.removeAttribute("data-src");
+  }
+
+  /* Load every photo that is close to the screen. */
+  function loadNearScreen() {
+    var images = document.querySelectorAll(".deal-img[data-src]");
+    var limit = window.innerHeight + 700;
+    Array.prototype.forEach.call(images, function (img) {
+      var box = img.getBoundingClientRect();
+      if (box.top < limit) showPhoto(img);
+    });
   }
 
   /* Load a product photo when its card is close to the screen. */
   function activateImages(root) {
     var images = root.querySelectorAll(".deal-img[data-src]");
     if (!images.length) return;
-    if (!("IntersectionObserver" in window)) {
+    if ("IntersectionObserver" in window) {
+      if (!activateImages.observer) {
+        activateImages.observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              showPhoto(entry.target);
+              activateImages.observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "500px 0px" }
+        );
+      }
       Array.prototype.forEach.call(images, function (img) {
-        img.src = img.getAttribute("data-src");
-        img.removeAttribute("data-src");
+        activateImages.observer.observe(img);
       });
-      return;
     }
-    if (!activateImages.observer) {
-      activateImages.observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            var img = entry.target;
-            img.src = img.getAttribute("data-src");
-            img.removeAttribute("data-src");
-            activateImages.observer.unobserve(img);
-          });
-        },
-        { rootMargin: "500px 0px" }
-      );
+    loadNearScreen();
+    if (!activateImages.bound) {
+      activateImages.bound = true;
+      window.addEventListener("scroll", loadNearScreen, { passive: true });
+      window.addEventListener("resize", loadNearScreen, { passive: true });
     }
-    Array.prototype.forEach.call(images, function (img) {
-      activateImages.observer.observe(img);
-    });
   }
 
   function renderSaved() {
