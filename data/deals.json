@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T07:04:45.546Z",
+  "updated": "2026-12-29T12:45:45.464Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -44,6 +44,28 @@
       "url": "https://www.tunisianet.com.tn/batterie-pour-pc-portable/16190-batterie-pour-pc-portable-acer-4710.html"
     },
     {
+      "id": "peak-8895580471495",
+      "storeId": "peak",
+      "title": "TAICHI SLIP ON 4.0",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/ET262837JALLBLACK_01.png?v=1790158018",
+      "price": 99.91,
+      "oldPrice": 399,
+      "stock": true,
+      "url": "https://peaksports.tn/products/chaussure-taichi-slip-on-4-1"
+    },
+    {
+      "id": "peak-8423097467079",
+      "storeId": "peak",
+      "title": "FLASH PLUS",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/28974.jpg?v=1754729595",
+      "price": 179.92,
+      "oldPrice": 699,
+      "stock": true,
+      "url": "https://peaksports.tn/products/chaussure-flash-plus-gris"
+    },
+    {
       "id": "peak-8423308067015",
       "storeId": "peak",
       "title": "PROTECTION GENOUX",
@@ -64,6 +86,28 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/chaussure-sprint-one"
+    },
+    {
+      "id": "peak-8709596709063",
+      "storeId": "peak",
+      "title": "NITRO SPRINT",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT54257HGREYBLACK_01.jpg?v=1789479659",
+      "price": 199.89,
+      "oldPrice": 599,
+      "stock": true,
+      "url": "https://peaksports.tn/products/chaussure-nitro-sprint-1"
+    },
+    {
+      "id": "peak-8877651198151",
+      "storeId": "peak",
+      "title": "TAICHI ROCKET RUN",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT54447HWHITEBLACK_01.jpg?v=1788252241",
+      "price": 149.92,
+      "oldPrice": 449,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-taichi-rocket-run-blanc-noir-ext54447h"
     },
     {
       "id": "peak-8586139173063",
@@ -504,17 +548,6 @@
       "oldPrice": 45,
       "stock": true,
       "url": "https://peaksports.tn/products/coudiere-rouge"
-    },
-    {
-      "id": "peak-8423312752839",
-      "storeId": "peak",
-      "title": "COUDIERE",
-      "category": "accessories",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/hf_20261221_100035_5481a18b-09d4-4cb9-a975-f68cf3e381d7.png?v=1797935680",
-      "price": 21.9,
-      "oldPrice": 45,
-      "stock": true,
-      "url": "https://peaksports.tn/products/coudiere-gris-claire"
     },
     {
       "id": "peak-8423313080519",
