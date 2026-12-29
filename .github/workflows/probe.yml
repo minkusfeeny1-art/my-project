@@ -1,0 +1,14 @@
+name: Probe MyTek access
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check MyTek from GitHub runner
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          echo "home:"; curl -s -o /tmp/home.html -w "%{http_code} %{size_download}\n" -A "$UA" --max-time 25 "https://www.mytek.tn/"
+          echo "category:"; curl -s -o /tmp/cat.html -w "%{http_code} %{size_download}\n" -A "$UA" --max-time 25 "https://www.mytek.tn/informatique/ordinateurs-portables/pc-portable.html"
+          echo "grep cat:"; grep -oiE "Just a moment|product-item-link|<title>[^<]*" /tmp/cat.html | head -5
+          echo "magento api:"; curl -s -o /tmp/api.json -w "%{http_code} %{size_download}\n" -A "$UA" --max-time 25 "https://www.mytek.tn/rest/V1/products?searchCriteria[pageSize]=1"
