@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T00:37:47.287Z",
+  "updated": "2026-12-30T06:52:21.968Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -1100,6 +1100,17 @@
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-gris"
     },
     {
+      "id": "peak-15516500984007",
+      "storeId": "peak",
+      "title": "FLYII XIII V2",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261157HBLACKSILVER_01.jpg?v=1795532718",
+      "price": 239.88,
+      "oldPrice": 479,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
+    },
+    {
       "id": "tunisianet-45813",
       "storeId": "tunisianet",
       "title": "Casque Micro USB Gaming Patriot Viper V380 7.1 Surround / RGB",
@@ -1329,17 +1340,6 @@
       "oldPrice": 149,
       "stock": true,
       "url": "https://www.tunisianet.com.tn/seche-cheveux-tunisie/81596-lisseur-sonifer-professional-sf-9501.html"
-    },
-    {
-      "id": "peak-8419789471943",
-      "storeId": "peak",
-      "title": "TS06-BLACK",
-      "category": "sportswear",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/33409.jpg?v=1755937314",
-      "price": 19.5,
-      "oldPrice": 29,
-      "stock": true,
-      "url": "https://peaksports.tn/products/ts06-black-black-1"
     },
     {
       "id": "tunisianet-62557",
