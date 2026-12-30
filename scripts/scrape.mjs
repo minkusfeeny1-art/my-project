@@ -8,7 +8,7 @@
    Only products that are reduced in price and in stock become deals.
    The product photo and the product page link come from the store itself. */
 
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync } from "node:fs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const FEED_PATH = ROOT + "/data/deals.json";
@@ -290,11 +290,32 @@ async function fixImages(deals) {
   if (broken) console.log("Switched " + broken + " photos to the smaller size");
 }
 
+/* MyTek blocks automated readers (Cloudflare). Its deals come from a collection
+   done in a real browser and stored in data/mytek.json. Keep them in the feed. */
+function loadMytek() {
+  const path = ROOT + "/data/mytek.json";
+  if (!existsSync(path)) return { store: null, deals: [] };
+  try {
+    const data = JSON.parse(readFileSync(path, "utf8"));
+    const deals = Array.isArray(data.deals) ? data.deals : [];
+    return { store: data.store || null, deals };
+  } catch (e) {
+    console.log("data/mytek.json unreadable: " + e.message);
+    return { store: null, deals: [] };
+  }
+}
+
 async function main() {
   const all = [];
   for (const store of STORES) {
     const deals = await scrapeStore(store);
     all.push(...deals);
+  }
+
+  const mytek = loadMytek();
+  if (mytek.store && mytek.deals.length) {
+    all.push(...mytek.deals);
+    console.log("mytek: " + mytek.deals.length + " deals in stock (from data/mytek.json)");
   }
 
   all.sort((a, b) => discount(b) - discount(a));
@@ -306,11 +327,14 @@ async function main() {
     return;
   }
 
+  const stores = STORES.map((s) => ({ id: s.id, name: s.name, url: s.url, icon: s.icon, color: s.color, category: s.category }));
+  if (mytek.store && mytek.deals.length) stores.push(mytek.store);
+
   const feed = {
     updated: new Date().toISOString(),
     source: "live",
     live: true,
-    stores: STORES.filter((s) => all.some((d) => d.storeId === s.id)).map((s) => ({
+    stores: stores.filter((s) => all.some((d) => d.storeId === s.id)).map((s) => ({
       id: s.id,
       name: s.name,
       url: s.url,
