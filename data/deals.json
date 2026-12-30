@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T06:52:21.968Z",
+  "updated": "2026-12-30T12:41:01.437Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -163,6 +163,17 @@
       "oldPrice": 279,
       "stock": true,
       "url": "https://peaksports.tn/products/sweat-a-capuche-peak-skate-vert"
+    },
+    {
+      "id": "peak-8709598380231",
+      "storeId": "peak",
+      "title": "NITRO SPRINT",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT54257HALLBLACK_01.jpg?v=1789479582",
+      "price": 229.9,
+      "oldPrice": 599,
+      "stock": true,
+      "url": "https://peaksports.tn/products/chaussure-nitro-sprint-2"
     },
     {
       "id": "tunisianet-76075",
@@ -548,6 +559,17 @@
       "oldPrice": 329,
       "stock": true,
       "url": "https://peaksports.tn/products/chaussure-x-light-ii"
+    },
+    {
+      "id": "peak-8423326777543",
+      "storeId": "peak",
+      "title": "CASQUETTE RUNING",
+      "category": "accessories",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/M1222010MIDGREY1.png?v=1797863495",
+      "price": 48.9,
+      "oldPrice": 99,
+      "stock": true,
+      "url": "https://peaksports.tn/products/casquette-runing-gris"
     },
     {
       "id": "peak-8423326941383",
@@ -1100,17 +1122,6 @@
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-gris"
     },
     {
-      "id": "peak-15516500984007",
-      "storeId": "peak",
-      "title": "FLYII XIII V2",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261157HBLACKSILVER_01.jpg?v=1795532718",
-      "price": 239.88,
-      "oldPrice": 479,
-      "stock": true,
-      "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
-    },
-    {
       "id": "tunisianet-45813",
       "storeId": "tunisianet",
       "title": "Casque Micro USB Gaming Patriot Viper V380 7.1 Surround / RGB",
@@ -1430,17 +1441,6 @@
       "url": "https://www.tunisianet.com.tn/repassage-accessoires/43190-fer-a-vapeur-sans-fil-techwood-tfs-246-2400w.html"
     },
     {
-      "id": "tunisianet-85599",
-      "storeId": "tunisianet",
-      "title": "Four Electrique MontBlanc 35L / Inox",
-      "category": "accessories",
-      "image": "https://www.tunisianet.com.tn/427275-large_default/four-electrique-montblanc-35l-inox.jpg",
-      "price": 149,
-      "oldPrice": 199,
-      "stock": true,
-      "url": "https://www.tunisianet.com.tn/mini-four-electrique/85599-four-electrique-montblanc-35l-inox.html"
-    },
-    {
       "id": "tunisianet-33570",
       "storeId": "tunisianet",
       "title": "Batteur Moulinex Quick mix / 300 W / BLANC / HM3121B1",
@@ -1450,6 +1450,17 @@
       "oldPrice": 259,
       "stock": true,
       "url": "https://www.tunisianet.com.tn/batteur-electrique-tunisie/33570-batteur-moulinex-quick-mix-300-w-blanc-hm3121b1.html"
+    },
+    {
+      "id": "tunisianet-58000",
+      "storeId": "tunisianet",
+      "title": "Pack Remington : S\\u00e8che-cheveux D3080 + Lisseur Slim S1450",
+      "category": "accessories",
+      "image": "https://www.tunisianet.com.tn/262400-large_default/pack-remington-seche-cheveux-d3080-lisseur-slim-s1450.jpg",
+      "price": 199,
+      "oldPrice": 259,
+      "stock": true,
+      "url": "https://www.tunisianet.com.tn/seche-cheveux-tunisie/58000-pack-remington-seche-cheveux-d3080-lisseur-slim-s1450.html"
     },
     {
       "id": "tunisianet-95115",
