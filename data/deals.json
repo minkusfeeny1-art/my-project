@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T06:52:54.253Z",
+  "updated": "2026-12-31T12:43:12.561Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -424,17 +424,6 @@
       "oldPrice": 259,
       "stock": true,
       "url": "https://peaksports.tn/products/sb02-xl-skateboard-skateboard"
-    },
-    {
-      "id": "peak-8419912450247",
-      "storeId": "peak",
-      "title": "SB02-XL-FOOTBALL",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/download_2_751d4e6d-7c12-483f-bdc6-068be68c95cc.png?v=1797418546",
-      "price": 119.01,
-      "oldPrice": 259,
-      "stock": true,
-      "url": "https://peaksports.tn/products/sb02-xl-football-racing"
     },
     {
       "id": "peak-8419931226311",
@@ -1174,6 +1163,17 @@
       "url": "https://peaksports.tn/products/peak-powerflow-gris"
     },
     {
+      "id": "peak-15516502655175",
+      "storeId": "peak",
+      "title": "POWERFLOW",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261187HBLACK_01.png?v=1795532996",
+      "price": 249.9,
+      "oldPrice": 499,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-powerflow-noir"
+    },
+    {
       "id": "peak-15516501475527",
       "storeId": "peak",
       "title": "FLYII XIII V2",
@@ -1205,6 +1205,28 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-gris"
+    },
+    {
+      "id": "peak-15516500984007",
+      "storeId": "peak",
+      "title": "FLYII XIII V2",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261157HBLACKSILVER_01.jpg?v=1795532718",
+      "price": 239.88,
+      "oldPrice": 479,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
+    },
+    {
+      "id": "peak-15516499607751",
+      "storeId": "peak",
+      "title": "WIND SPEED 3.0",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261158H-BLACK-WHITE_01_bad442bf-d9f4-426b-b7fc-20d4d848f70f.png?v=1795532572",
+      "price": 289.91,
+      "oldPrice": 579,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-wind-speed-3-0-blanc-vert-violet-ext261118h"
     },
     {
       "id": "mytek-haut-parleur-et-distributeur-d-eau",
