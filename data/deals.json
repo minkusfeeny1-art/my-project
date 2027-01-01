@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T18:36:40.431Z",
+  "updated": "2027-01-01T00:39:50.645Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -151,17 +151,6 @@
       "url": "https://www.tunisianet.com.tn/smartwatch/69396-smartwatch-forever-colorum-cw-300-violet.html"
     },
     {
-      "id": "peak-8423224541383",
-      "storeId": "peak",
-      "title": "TAICHI SLIPPER IV",
-      "category": "sportswear",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/29105.jpg?v=1755940888",
-      "price": 79.01,
-      "oldPrice": 229,
-      "stock": true,
-      "url": "https://peaksports.tn/products/taichi-slipper-iv-paistache"
-    },
-    {
       "id": "tunisianet-69399",
       "storeId": "tunisianet",
       "title": "Smartwatch Forever Colorum CW-300 / Orange",
@@ -182,17 +171,6 @@
       "oldPrice": 220,
       "stock": true,
       "url": "https://www.tunisianet.com.tn/smartwatch/69402-smartwatch-forever-colorum-cw-300-magenta.html"
-    },
-    {
-      "id": "peak-8423093862599",
-      "storeId": "peak",
-      "title": "SKY DUNKER JR",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/MGL0573-2.jpg?v=1755519589",
-      "price": 178.99,
-      "oldPrice": 499,
-      "stock": true,
-      "url": "https://peaksports.tn/products/chaussure-sky-dunker-jr-bleu-ciel"
     },
     {
       "id": "peak-8423291814087",
@@ -1062,17 +1040,6 @@
       "oldPrice": 999,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-taichi-attitude-4pro-noir"
-    },
-    {
-      "id": "peak-8633048793287",
-      "storeId": "peak",
-      "title": "VESTE",
-      "category": "men",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/FWA254007BLACK_1.png?v=1795612051",
-      "price": 189.01,
-      "oldPrice": 379,
-      "stock": true,
-      "url": "https://peaksports.tn/products/veste"
     },
     {
       "id": "peak-8840713699527",
