@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:56:03.704Z",
+  "updated": "2027-01-01T12:42:13.294Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -193,17 +193,6 @@
       "oldPrice": 69,
       "stock": true,
       "url": "https://www.tunisianet.com.tn/casque-ecouteurs/76075-ecouteurs-sans-fil-setty-tws-stws-110-violet.html"
-    },
-    {
-      "id": "peak-8423308755143",
-      "storeId": "peak",
-      "title": "PROTECTION",
-      "category": "accessories",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/eaea.png?v=1797935145",
-      "price": 18.9,
-      "oldPrice": 49,
-      "stock": true,
-      "url": "https://peaksports.tn/products/protection-bleu"
     },
     {
       "id": "peak-8884381483207",
@@ -1183,6 +1172,17 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
+    },
+    {
+      "id": "peak-15516499607751",
+      "storeId": "peak",
+      "title": "WIND SPEED 3.0",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261158H-BLACK-WHITE_01_bad442bf-d9f4-426b-b7fc-20d4d848f70f.png?v=1795532572",
+      "price": 289.91,
+      "oldPrice": 579,
+      "stock": true,
+      "url": "https://peaksports.tn/products/peak-wind-speed-3-0-blanc-vert-violet-ext261118h"
     },
     {
       "id": "mytek-haut-parleur-et-distributeur-d-eau",
