@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T06:37:33.630Z",
+  "updated": "2027-01-02T12:32:57.581Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -138,17 +138,6 @@
       "oldPrice": 349,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-pants-gris-vert"
-    },
-    {
-      "id": "tunisianet-69396",
-      "storeId": "tunisianet",
-      "title": "Smartwatch Forever Colorum CW-300 / violet",
-      "category": "accessories",
-      "image": "https://www.tunisianet.com.tn/333141-large_default/smartwatch-forever-colorum-cw-300-violet.jpg",
-      "price": 79.9,
-      "oldPrice": 229,
-      "stock": true,
-      "url": "https://www.tunisianet.com.tn/smartwatch/69396-smartwatch-forever-colorum-cw-300-violet.html"
     },
     {
       "id": "tunisianet-69399",
@@ -371,6 +360,17 @@
       "url": "https://www.mytek.tn/haut-parleur-mobile-traxdata-trx-40-bluetooth-avec-micro-sans-fil-noir.html"
     },
     {
+      "id": "peak-8419912450247",
+      "storeId": "peak",
+      "title": "SB02-XL-FOOTBALL",
+      "category": "sneakers",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/download_2_751d4e6d-7c12-483f-bdc6-068be68c95cc.png?v=1797418546",
+      "price": 119.01,
+      "oldPrice": 259,
+      "stock": true,
+      "url": "https://peaksports.tn/products/sb02-xl-football-racing"
+    },
+    {
       "id": "peak-8423144849607",
       "storeId": "peak",
       "title": "X-LIGHT II",
@@ -589,17 +589,6 @@
       "oldPrice": 329,
       "stock": true,
       "url": "https://peaksports.tn/products/chaussure-x-light-ii-noir-1"
-    },
-    {
-      "id": "peak-8423144030407",
-      "storeId": "peak",
-      "title": "X-LIGHT II",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EW0128HBLACK_01.jpg?v=1782296328",
-      "price": 159.89,
-      "oldPrice": 329,
-      "stock": true,
-      "url": "https://peaksports.tn/products/chaussure-x-light-ii-noir"
     },
     {
       "id": "peak-8423144259783",
@@ -1172,17 +1161,6 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-gris"
-    },
-    {
-      "id": "peak-15516500984007",
-      "storeId": "peak",
-      "title": "FLYII XIII V2",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261157HBLACKSILVER_01.jpg?v=1795532718",
-      "price": 239.88,
-      "oldPrice": 479,
-      "stock": true,
-      "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
     },
     {
       "id": "mytek-haut-parleur-et-distributeur-d-eau",
@@ -1887,6 +1865,17 @@
       "oldPrice": 259,
       "stock": true,
       "url": "https://www.tunisianet.com.tn/batteur-electrique-tunisie/33570-batteur-moulinex-quick-mix-300-w-blanc-hm3121b1.html"
+    },
+    {
+      "id": "tunisianet-58000",
+      "storeId": "tunisianet",
+      "title": "Pack Remington : S\\u00e8che-cheveux D3080 + Lisseur Slim S1450",
+      "category": "accessories",
+      "image": "https://www.tunisianet.com.tn/262400-large_default/pack-remington-seche-cheveux-d3080-lisseur-slim-s1450.jpg",
+      "price": 199,
+      "oldPrice": 259,
+      "stock": true,
+      "url": "https://www.tunisianet.com.tn/seche-cheveux-tunisie/58000-pack-remington-seche-cheveux-d3080-lisseur-slim-s1450.html"
     },
     {
       "id": "mytek-trottinette-pour-enfant-cool-wheels-en-acier-lumineux-jaune-casque-cible-scratch",
