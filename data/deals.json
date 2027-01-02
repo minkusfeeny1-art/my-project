@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:33:34.410Z",
+  "updated": "2027-01-02T00:36:48.841Z",
   "source": "live",
   "live": true,
   "stores": [
@@ -789,6 +789,17 @@
       "url": "https://www.tunisianet.com.tn/smartwatch/66099-smartwatch-ksix-urban-plus-205-orange-avec-casque-bluetooth-p9-blanc-offert.html"
     },
     {
+      "id": "peak-15387141734599",
+      "storeId": "peak",
+      "title": "TAICHI SLIPPERS",
+      "category": "sportswear",
+      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/1_3b43c137-1c0f-4659-8063-7e6340a9a19b.png?v=1791445413",
+      "price": 99.9,
+      "oldPrice": 199,
+      "stock": true,
+      "url": "https://peaksports.tn/products/taichi-slippers-2"
+    },
+    {
       "id": "peak-15387122532551",
       "storeId": "peak",
       "title": "TAICHI SLIPPER",
@@ -1172,17 +1183,6 @@
       "oldPrice": 479,
       "stock": true,
       "url": "https://peaksports.tn/products/peak-flyii-xiii-v2-noir-argent"
-    },
-    {
-      "id": "peak-15516499607751",
-      "storeId": "peak",
-      "title": "WIND SPEED 3.0",
-      "category": "sneakers",
-      "image": "https://cdn.shopify.com/s/files/1/0649/1819/2327/files/EXT261158H-BLACK-WHITE_01_bad442bf-d9f4-426b-b7fc-20d4d848f70f.png?v=1795532572",
-      "price": 289.91,
-      "oldPrice": 579,
-      "stock": true,
-      "url": "https://peaksports.tn/products/peak-wind-speed-3-0-blanc-vert-violet-ext261118h"
     },
     {
       "id": "mytek-haut-parleur-et-distributeur-d-eau",
